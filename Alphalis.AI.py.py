@@ -22,33 +22,33 @@ st.set_page_config(page_title="AlphalisAI", layout="wide")
 st.markdown("""
     <style>
     .stApp {
-        background-color: #93C572;
-        color: #e0e0e0;
+        background-color: #99BC85;
+        color: #E1F0DA;
     }
     h1, h2, h3 {
-        color: #d8c8b8; 
+        color: #D4E7C5; 
         font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
         font-weight: 300;
         letter-spacing: 1px;
     }
     .stButton>button {
-        background-color: #242426;
-        color: #d8c8b8;
-        border: 1px solid #404044;
+        background-color: #99BC85;
+        color: #E1F0DA;
+        border: 1px solid #BFD8AF;
         border-radius: 8px;
         transition: 0.3s ease-in-out;
     }
     .stButton>button:hover {
-        background-color: #D0F0C0;
-        color: #141416;
+        background-color: #BFD8AF;
+        color: #789461;
         border: 1px solid #d8c8b8;
     }
     .user-badge {
-        background-color: #BAED91;
-        border: 1px solid #2a2a2d;
+        background-color: #86A789;
+        border: 1px solid #F9F7C9;
         padding: 8px 16px;
         border-radius: 20px;
-        color: #d8c8b8;
+        color: #D2E3C8;
         font-size: 14px;
         display: inline-block;
     }
