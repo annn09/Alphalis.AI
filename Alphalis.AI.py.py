@@ -11,6 +11,29 @@ import librosa.display
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
+import transformers
+import scipy.signal
+import soundfile as sf
+import torchaudio
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import plotly.express as px
+import plotly.graph_objects as go
+import networkx as nx
+import sklearn
+import librosa
+import librosa.display
+import matplotlib
+import onnxruntime
+import onnx
+import geopandas as gpd
+import fastapi
+import uvicorn
+import pydantic
+import streamlit.components.v1 as components
+import json
 
 try:
     ort = importlib.import_module("onnxruntime")
@@ -369,3 +392,22 @@ if not st.session_state.logged_in:
     render_login_page()
 else:
     render_workspace_page()
+
+def extract_elephant_infrasound(file_path, sample_rate=2000, duration=6):
+    # 1. Load and downsample to 2 kHz to focus on low frequencies
+    y, sr = librosa.load(file_path, sr=sample_rate, duration=duration, mono=True)
+    
+    # Pad or trim to a fixed length for neural network batching
+    target_len = sample_rate * duration
+    y = np.pad(y, (0, max(0, target_len - len(y))))[:target_len]
+
+    # 2. Generate Mel-Spectrogram strictly bounded to 0–250 Hz
+    mel_spec = librosa.feature.melspectrogram(
+        y=y, sr=sr, n_fft=1024, hop_length=256,
+        n_mels=128, fmin=0.0, fmax=250.0
+    )
+    mel_db = librosa.power_to_db(mel_spec, ref=np.max)
+    
+    # 3. Z-score normalize and convert to PyTorch tensor (Batch, Channel, Freq, Time)
+    norm_spec = (mel_db - mel_db.mean()) / (mel_db.std() + 1e-9)
+    return torch.tensor(norm_spec, dtype=torch.float32).unsqueeze(0).unsqueeze(0)
