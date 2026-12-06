@@ -363,12 +363,12 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-                st.write("#### Acoustic Intent Probability Breakdown:")
-                for label, prob in all_probs.items():
-                    if prob >= confidence_threshold:
-                        st.progress(float(prob), text=f"{label}: {prob * 100:.1f}%")
-                    else:
-                        st.write(f"~~{label}: {prob * 100:.1f}%~~ *(Below Threshold)*")
+        st.write("#### Acoustic Intent Probability Breakdown:")
+         for label, prob in all_probs.items():
+            if prob >= confidence_threshold:
+        st.progress(float(prob), text=f"{label}: {prob * 100:.1f}%")
+          else:
+        st.write(f"~~{label}: {prob * 100:.1f}%~~ *(Below Threshold)*")
 
         st.divider()
         st.subheader("🌌 Herd Spatial Topology & Acoustic Latent Space")
