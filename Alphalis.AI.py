@@ -333,22 +333,35 @@ def render_workspace_page():
                 time.sleep(0.6)
                 status.success("Translation Complete.")
 
-                prediction = predict_vocalization(spec)
-                call_type = prediction["top_label"]
-                confidence = prediction["confidence"]
-                translation_info = prediction["info"]
-                all_probs = prediction["all_probabilities"]
+prediction = predict_vocalization(spec)
+call_type = prediction.get("top_label", "Unknown Call")
+confidence = prediction.get("confidence", 0.0)
+translation_info = prediction.get("info", {})
+all_probs = prediction.get("all_probabilities", {})
 
-                st.markdown(f"""
-                <div class="translation-box">
-                    <h3 style="margin-top:0; color: #D4E7C5;">Identified Call: {call_type}</h3>
-                    <h2 style="color: #ffffff; font-style: italic;">{translation_info['english_translation']}</h2>
-                    <hr style="border-color: #2a2a2d;">
-                    <p><b>Behavioral Context:</b> {translation_info['behavioral_context']}</p>
-                    <p><b>Caller Group:</b> {translation_info['demographic']}</p>
-                    <p><b>Model Confidence:</b> {confidence * 100:.2f}%</p>
-                </div>
-                """, unsafe_allow_html=True)
+english_text = translation_info.get(
+    "english_translation",
+    f"“Elephant vocalization detected: {call_type}”"
+)
+behavior_text = translation_info.get(
+    "behavioral_context",
+    "Low-frequency bioacoustic communication signal."
+)
+demographic_text = translation_info.get(
+    "demographic",
+    "Elephant Herd Member"
+)
+
+st.markdown(f"""
+<div class="translation-box">
+    <h3 style="margin-top:0; color: #D4E7C5;">Identified Call: {call_type}</h3>
+    <h2 style="color: #ffffff; font-style: italic;">{english_text}</h2>
+    <hr style="border-color: #2a2a2d;">
+    <p><b>Behavioral Context:</b> {behavior_text}</p>
+    <p><b>Caller Group:</b> {demographic_text}</p>
+    <p><b>Model Confidence:</b> {confidence * 100:.2f}%</p>
+</div>
+""", unsafe_allow_html=True)
 
                 st.write("#### Acoustic Intent Probability Breakdown:")
                 for label, prob in all_probs.items():
