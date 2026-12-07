@@ -14,7 +14,7 @@ import torch.nn as nn
 # =============================================================================
 # 1. PAGE CONFIGURATION & THEME STYLING
 # =============================================================================
-st.set_page_config(page_title="AlphalisAI", layout="wide")
+st.set_page_config(page_title="AlphalisAI", page_icon="🐘", layout="wide")
 
 
 def get_base64_image(filename):
@@ -161,27 +161,27 @@ class BioacousticInfrasoundCNN(nn.Module):
 
 ELEPHANT_DICTIONARY = {
     "Low-Frequency Infrasonic Rumble": {
-        "Human_translation": "“I am here. Maintain contact with the herd while moving forward.”",
+        "english_translation": "“I am here. Maintain contact with the herd while moving forward.”",
         "behavioral_context": "Long-distance herd coordination & contact call.",
         "demographic": "Matriarch / Adult Female"
     },
     "High-Pitched Calf Greeting": {
-        "Human_translation": "“I need attention / I am searching for my mother.”",
+        "english_translation": "“I need attention / I am searching for my mother.”",
         "behavioral_context": "Infant distress call / Nursing request.",
         "demographic": "Calf / Newborn"
     },
     "Musth Bull Power Rumble": {
-        "Human_translation": "“Dominant male in the area. Steer clear or show submission.”",
+        "english_translation": "“Dominant male in the area. Steer clear or show submission.”",
         "behavioral_context": "Mating display & territorial dominance signal.",
         "demographic": "Mature Bull Elephant"
     },
     "High-Volume Trumpet Alert": {
-        "Human_translation": "“Danger detected nearby! Gather the young and prepare to defend!”",
+        "english_translation": "“Danger detected nearby! Gather the young and prepare to defend!”",
         "behavioral_context": "Threat signal triggered by predator or human intrusion.",
         "demographic": "Group Defense Sentinel"
     },
     "Social Reunion Roar": {
-        "Human_translation": "“Welcome back! We are excited to reunite with the family unit.”",
+        "english_translation": "“Welcome back! We are excited to reunite with the family unit.”",
         "behavioral_context": "Social greeting upon rejoining family bonds.",
         "demographic": "Family Bond Unit"
     }
@@ -217,7 +217,7 @@ def predict_vocalization(spectrogram_np):
     best_index = int(np.argmax(probs))
     selected_call = class_names[best_index]
     fallback_info = {
-        "Human_translation": f"Detected vocalization: {selected_call}",
+        "english_translation": f"Detected vocalization: {selected_call}",
         "behavioral_context": "Learned acoustic pattern from dataset.",
         "demographic": "Elephant Herd Member"
     }
@@ -239,7 +239,7 @@ def render_login_page():
     with login_col:
         st.write("")
         st.write("")
-        st.markdown("<h1 style='text-align: center;'> AlphalisAI</h1>", unsafe_allow_html=True)
+        st.markdown("<h1 style='text-align: center;'>🐘 AlphalisAI</h1>", unsafe_allow_html=True)
         st.markdown(
             "<p style='text-align: center; color: #BFD8AF;'>Sign in to access your bioacoustic workspace</p>",
             unsafe_allow_html=True
@@ -266,8 +266,8 @@ def render_login_page():
 def render_workspace_page():
     header_col1, header_col2 = st.columns([3, 1])
     with header_col1:
-        st.title(" AlphalisAI — Acoustic Speech Decoder")
-        st.markdown("Decodefrequency infrasound calls (0–250 Hz) into Human-readable behavioral intent.")
+        st.title("🐘 AlphalisAI — Elephant Acoustic Speech Decoder")
+        st.markdown("Decode low-frequency elephant infrasound calls (0–250 Hz) into English behavioral intent.")
     with header_col2:
         st.markdown(f"<div class='user-badge'>👤 {st.session_state.user_email}</div>", unsafe_allow_html=True)
         if st.button("Log Out", use_container_width=True):
@@ -286,13 +286,14 @@ def render_workspace_page():
 
     with col1:
         st.subheader("Data Ingestion")
-        uploaded_file = st.file_uploader("Upload Audio Recording (.wav, .mp3, .flac)", type=["wav", "mp3", "flac"])
+        uploaded_file = st.file_uploader("Upload Elephant Audio Recording (.wav, .mp3, .flac)", type=["wav", "mp3", "flac"])
+        uploaded_telemetry = st.file_uploader("Upload Spatial Telemetry (.csv) — Optional", type=["csv"])
 
     with col2:
         st.subheader("System Status & Translation")
         status = st.empty()
         if not uploaded_file:
-            status.info("Awaiting audio recording upload...")
+            status.info("Awaiting elephant audio recording upload...")
 
     if uploaded_file is not None:
         audio_bytes = uploaded_file.getvalue()
@@ -333,42 +334,42 @@ def render_workspace_page():
                 time.sleep(0.6)
                 status.success("Translation Complete.")
 
-prediction = predict_vocalization(spec)
-call_type = prediction.get("top_label", "Unknown Call")
-confidence = prediction.get("confidence", 0.0)
-translation_info = prediction.get("info", {})
-all_probs = prediction.get("all_probabilities", {})
+                prediction = predict_vocalization(spec)
+                call_type = prediction.get("top_label", "Unknown Call")
+                confidence = prediction.get("confidence", 0.0)
+                translation_info = prediction.get("info", {})
+                all_probs = prediction.get("all_probabilities", {})
 
-english_text = translation_info.get(
-    "english_translation",
-    f"“Elephant vocalization detected: {call_type}”"
-)
-behavior_text = translation_info.get(
-    "behavioral_context",
-    "Low-frequency bioacoustic communication signal."
-)
-demographic_text = translation_info.get(
-    "demographic",
-    "Elephant Herd Member"
-)
+                english_text = translation_info.get(
+                    "english_translation",
+                    f"“Elephant vocalization detected: {call_type}”"
+                )
+                behavior_text = translation_info.get(
+                    "behavioral_context",
+                    "Low-frequency bioacoustic communication signal."
+                )
+                demographic_text = translation_info.get(
+                    "demographic",
+                    "Elephant Herd Member"
+                )
 
-st.markdown(f"""
-<div class="translation-box">
-    <h3 style="margin-top:0; color: #D4E7C5;">Identified Call: {call_type}</h3>
-    <h2 style="color: #ffffff; font-style: italic;">{english_text}</h2>
-    <hr style="border-color: #2a2a2d;">
-    <p><b>Behavioral Context:</b> {behavior_text}</p>
-    <p><b>Caller Group:</b> {demographic_text}</p>
-    <p><b>Model Confidence:</b> {confidence * 100:.2f}%</p>
-</div>
-""", unsafe_allow_html=True)
+                st.markdown(f"""
+                <div class="translation-box">
+                    <h3 style="margin-top:0; color: #D4E7C5;">Identified Call: {call_type}</h3>
+                    <h2 style="color: #ffffff; font-style: italic;">{english_text}</h2>
+                    <hr style="border-color: #2a2a2d;">
+                    <p><b>Behavioral Context:</b> {behavior_text}</p>
+                    <p><b>Caller Group:</b> {demographic_text}</p>
+                    <p><b>Model Confidence:</b> {confidence * 100:.2f}%</p>
+                </div>
+                """, unsafe_allow_html=True)
 
-        st.write("#### Acoustic Intent Probability Breakdown:")
-         for label, prob in all_probs.items():
-            if prob >= confidence_threshold:
-        st.progress(float(prob), text=f"{label}: {prob * 100:.1f}%")
-          else:
-        st.write(f"~~{label}: {prob * 100:.1f}%~~ *(Below Threshold)*")
+                st.write("#### Acoustic Intent Probability Breakdown:")
+                for label, prob in all_probs.items():
+                    if prob >= confidence_threshold:
+                        st.progress(float(prob), text=f"{label}: {prob * 100:.1f}%")
+                    else:
+                        st.write(f"~~{label}: {prob * 100:.1f}%~~ *(Below Threshold)*")
 
         st.divider()
         st.subheader("🌌 Herd Spatial Topology & Acoustic Latent Space")
