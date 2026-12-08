@@ -17,9 +17,9 @@ import torch.nn as nn
 st.set_page_config(page_title="AlphalisAI", page_icon="🐘", layout="wide")
 
 
-def get_base64_image(filename):
+def get_base64_image(forest.img ):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    full_path = os.path.join(base_dir, filename)
+    full_path = os.path.join(base_dir, forest.img)
     if os.path.exists(full_path):
         with open(full_path, "rb") as img_file:
             return base64.b64encode(img_file.read()).decode()
