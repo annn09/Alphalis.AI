@@ -14,7 +14,7 @@ import torch.nn as nn
 # =============================================================================
 # 1. PAGE CONFIGURATION & THEME STYLING
 # =============================================================================
-st.set_page_config(page_title="AlphalisAI", page_icon="🐘", layout="wide")
+st.set_page_config(page_title="AlphalisAI", layout="wide")
 
 
 def get_base64_image(forest.img ):
@@ -27,15 +27,17 @@ def get_base64_image(forest.img ):
 
 
 bg_base64 = ""
-for ext in ["forest.jpg", "forest.jpeg", "forest.png", "forest.webp"]:
-    bg_base64 = get_base64_image(ext)
+for fname in ["forest.img", "forest.img.jpg", "forest.img.jpeg", "forest.img.png", "forest.jpg", "forest.png"]:
+    bg_base64 = get_base64_image(fname)
     if bg_base64:
         break
 
+mime_type = "image/png" if bg_base64.startswith("iVBOR") else "image/jpeg"
+
 bg_style = (
-    f'background-image: linear-gradient(rgba(18, 22, 18, 0.76), rgba(18, 22, 18, 0.88)), url("data:image/jpeg;base64,{bg_base64}");'
+    f'background-image: linear-gradient(rgba(18, 22, 18, 0.76), rgba(18, 22, 18, 0.88)), url("data:{mime_type};base64,{bg_base64}");'
     if bg_base64
-    else "background-color: #141416;"
+    else "background-color: #008000;"
 )
 
 st.markdown(f"""
