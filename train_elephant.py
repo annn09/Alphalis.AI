@@ -10,9 +10,12 @@ from sklearn.preprocessing import LabelEncoder
 
 # Maps your exact subfolder names to readable vocalization labels
 FOLDER_LABEL_MAP = {
-    "roar_audiofiles": "Social Reunion Roar",
-    "rumbles_audiofiles": "Low-Frequency Infrasonic Rumble",
-    "trumpet_audiofiles": "High-Volume Trumpet Alert",
+    "roar_audiofiles": "Social Reunion Chorus Roar",
+    "rumbles_audiofiles": "Matriarch Herd Contact Rumble",
+    "trumpet_audiofiles": "Predator & Threat Trumpet Alert",
+    "calf_audiofiles": "Calf Nursing & Attention Call",
+    "musth_bull_audiofiles": "Musth Bull Power Rumble",
+    "foraging_audiofiles": "Foraging & Resource Location Call",
 }
 
 
