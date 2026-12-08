@@ -241,7 +241,7 @@ def render_login_page():
     with login_col:
         st.write("")
         st.write("")
-        st.markdown("<h1 style='text-align: center;'>🐘 AlphalisAI</h1>", unsafe_allow_html=True)
+        st.markdown("<h1 style='text-align: center;'> AlphalisAI</h1>", unsafe_allow_html=True)
         st.markdown(
             "<p style='text-align: center; color: #BFD8AF;'>Sign in to access your bioacoustic workspace</p>",
             unsafe_allow_html=True
@@ -268,8 +268,8 @@ def render_login_page():
 def render_workspace_page():
     header_col1, header_col2 = st.columns([3, 1])
     with header_col1:
-        st.title("🐘 AlphalisAI — Elephant Acoustic Speech Decoder")
-        st.markdown("Decode low-frequency elephant infrasound calls (0–250 Hz) into English behavioral intent.")
+        st.title(" AlphalisAI — Acoustic language Decoder")
+        st.markdown("Decode infrasound calls (0–250 Hz) into English behavioral intent.")
     with header_col2:
         st.markdown(f"<div class='user-badge'>👤 {st.session_state.user_email}</div>", unsafe_allow_html=True)
         if st.button("Log Out", use_container_width=True):
@@ -288,14 +288,13 @@ def render_workspace_page():
 
     with col1:
         st.subheader("Data Ingestion")
-        uploaded_file = st.file_uploader("Upload Elephant Audio Recording (.wav, .mp3, .flac)", type=["wav", "mp3", "flac"])
-        uploaded_telemetry = st.file_uploader("Upload Spatial Telemetry (.csv) — Optional", type=["csv"])
-
+        uploaded_file = st.file_uploader("Upload Audio Recording (.wav, .mp3, .flac)", type=["wav", "mp3", "flac"])
+       
     with col2:
         st.subheader("System Status & Translation")
         status = st.empty()
         if not uploaded_file:
-            status.info("Awaiting elephant audio recording upload...")
+            status.info("Awaiting audio recording upload...")
 
     if uploaded_file is not None:
         audio_bytes = uploaded_file.getvalue()
@@ -331,7 +330,7 @@ def render_workspace_page():
             plt.close(fig_spec)
 
         with col2:
-            if st.button("Decode Elephant Voice", type="primary", use_container_width=True):
+            if st.button("Decode Animal Voice", type="primary", use_container_width=True):
                 status.warning("Processing 0–250 Hz Mel-spectrogram through trained CNN...")
                 time.sleep(0.6)
                 status.success("Translation Complete.")
@@ -348,7 +347,7 @@ def render_workspace_page():
                 )
                 behavior_text = translation_info.get(
                     "behavioral_context",
-                    "Low-frequency bioacoustic communication signal."
+                    "bioacoustic communication signal."
                 )
                 demographic_text = translation_info.get(
                     "demographic",
